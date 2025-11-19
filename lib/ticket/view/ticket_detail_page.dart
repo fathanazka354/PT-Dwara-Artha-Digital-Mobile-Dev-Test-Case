@@ -6,7 +6,8 @@ import 'package:ticket_app/ticket/providers/ticket_provider.dart';
 
 class TicketDetailPage extends StatelessWidget {
   const TicketDetailPage({
-    required this.ticketId, super.key,
+    required this.ticketId,
+    super.key,
   });
 
   final String ticketId;
@@ -33,15 +34,63 @@ class TicketDetailPage extends StatelessWidget {
         actions: [
           PopupMenuButton<TicketStatus>(
             icon: const Icon(Icons.more_vert),
-            onSelected: (status) {
-              provider.updateTicketStatus(ticketId, status);
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Status updated to ${status.displayName}'),
-                    backgroundColor: Colors.green,
+            onSelected: (status) async {
+              if (ticket.status == TicketStatus.inProgress &&
+                  status == TicketStatus.done) {
+                await showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: Text(
+                      'Apakah anda yakin untuk mengupdate status Progress ke Done?',
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        child: Text(
+                          'Cancel',
+                          style: TextStyle(color: Colors.red),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          provider.updateTicketStatus(ticketId, status);
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  'Status updated to ${status.displayName}',
+                                ),
+                                backgroundColor: Colors.green,
+                              ),
+                            );
+                          }
+                        },
+                        child: Text(
+                          'Yes',
+                          style: TextStyle(color: Colors.green),
+                        ),
+                      ),
+                    ],
                   ),
+                ).then(
+                  (value) {
+                    Navigator.of(context).pop();
+                  },
                 );
+              } else {
+                provider.updateTicketStatus(ticketId, status);
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        'Status updated to ${status.displayName}',
+                      ),
+                      backgroundColor: Colors.green,
+                    ),
+                  );
+                }
               }
             },
             itemBuilder: (context) => [
@@ -131,8 +180,9 @@ class TicketDetailPage extends StatelessWidget {
                         _buildDetailRow(
                           icon: Icons.calendar_today,
                           label: 'Created At',
-                          value: DateFormat('dd MMMM yyyy, HH:mm:ss')
-                              .format(updatedTicket.createdAt),
+                          value: DateFormat(
+                            'dd MMMM yyyy, HH:mm:ss',
+                          ).format(updatedTicket.createdAt),
                         ),
                         const SizedBox(height: 16),
                         _buildDetailRow(
@@ -233,4 +283,3 @@ class TicketDetailPage extends StatelessWidget {
     );
   }
 }
-

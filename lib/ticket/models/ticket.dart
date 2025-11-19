@@ -16,12 +16,6 @@ enum TicketStatus {
 }
 
 class Ticket {
-  final String id;
-  final String title;
-  final String description;
-  final String category;
-  final TicketStatus status;
-  final DateTime createdAt;
 
   Ticket({
     required this.id,
@@ -31,6 +25,12 @@ class Ticket {
     required this.status,
     required this.createdAt,
   });
+  final String id;
+  final String title;
+  final String description;
+  final String category;
+  final TicketStatus status;
+  final DateTime createdAt;
 
   Ticket copyWith({
     String? id,
@@ -50,5 +50,3 @@ class Ticket {
     );
   }
 }
-
-

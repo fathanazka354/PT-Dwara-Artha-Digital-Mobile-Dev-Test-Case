@@ -96,7 +96,7 @@ class TicketListPage extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         'Created: '
-        '${DateFormat('dd MMM yyyy, HH:mm').format(ticket.createdAt)}',
+                        '${DateFormat('dd MMM yyyy, HH:mm').format(ticket.createdAt)}',
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.grey[600],
@@ -214,4 +214,3 @@ class TicketListPage extends StatelessWidget {
     );
   }
 }
-
